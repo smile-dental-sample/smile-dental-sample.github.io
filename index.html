@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sample Dental Clinic (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+:root{--night:#050d0c;--night2:#0a1816;--pearl:#f3eee4;--gold:#d3b077;--mute:#8fa29d;--line:rgba(243,238,228,.13);--serif:"Cormorant Garamond",Georgia,serif}
+body{background:var(--night);color:var(--pearl);font:300 16px/1.75 "Manrope","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+h2{font-size:clamp(42px,6.4vw,96px);line-height:1}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:26px}.kicker:before{content:"";width:48px;height:1px;background:var(--gold)}
+header{position:fixed;z-index:30;top:16px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 24px;border:1px solid var(--line);border-radius:100px;background:rgba(5,13,12,.55);backdrop-filter:blur(20px) saturate(140%);transition:background .4s}
+header.on{background:rgba(5,13,12,.9)}
+.brand{font:500 22px/1 var(--serif);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+nav{display:flex;align-items:center;gap:34px}nav a{color:var(--pearl);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}nav a:hover{opacity:1;color:var(--gold)}
+.lang{background:none;border:1px solid var(--line);color:var(--pearl);border-radius:60px;padding:9px 16px;cursor:pointer;font:500 13px "Manrope",sans-serif;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--gold);border-radius:100px;background:var(--gold);color:var(--night);padding:17px 32px;font:600 12px/1 "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .4s,opacity .3s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--pearl);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1}.btn:hover:before{transform:none}
+.btn.line{background:transparent;color:var(--pearl);border-color:var(--line)}.btn.line:hover{color:var(--night)}.btn:disabled{opacity:.3;cursor:not-allowed}
+header .btn{padding:13px 24px;color:var(--night)}
+.demo{position:fixed;left:14px;bottom:14px;z-index:25;font-size:11px;background:#fff3cd;color:#4a3b00;border-radius:30px;padding:6px 14px;font-weight:600;max-width:calc(100% - 28px)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(60% 70% at 72% 42%,#17403a 0%,#0a1b19 45%,var(--night) 100%)}
+#gl{position:absolute;top:0;right:0;width:62%;height:100%;display:block}
+.halo{position:absolute;right:8%;top:14%;width:46vw;height:46vw;max-width:720px;max-height:720px;border:1px solid rgba(211,176,119,.22);border-radius:50%;animation:spin 40s linear infinite}
+.halo:before{content:"";position:absolute;inset:9%;border:1px dashed rgba(243,238,228,.1);border-radius:50%}
+.halo:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 24px 6px rgba(211,176,119,.55);top:50%;left:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .copy{position:relative;z-index:2;padding-bottom:40px;padding-top:130px;pointer-events:none}.hero .copy a{pointer-events:auto}
+h1{font-size:clamp(56px,min(9vw,15vh),156px);line-height:.92}
+h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}h1 span i{display:block;font-style:normal;animation:rise 1.3s cubic-bezier(.16,.8,.2,1) both}h1 span:nth-child(2) i{animation-delay:.12s}h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(105%)}}
+.sub{display:flex;flex-direction:column;align-items:flex-start;gap:26px;margin-top:34px}.sub p{max-width:40ch;color:#c2d0cc;font-size:17px}.row{display:flex;gap:14px;flex-wrap:wrap}
+.meta{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:52px}
+.meta div{padding-top:20px}.meta small{display:block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}.meta b{font:400 22px var(--serif)}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:slide 36s linear infinite}.marq span{font:italic 300 clamp(40px,6vw,86px)/1 var(--serif);padding:0 28px}.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(243,238,228,.45)}.marq i{font-style:normal;color:var(--gold);font-size:.45em;vertical-align:middle;padding-left:56px}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* manifesto */
+.mani{padding-top:180px;padding-bottom:180px}.mani p{font:300 clamp(32px,4.6vw,70px)/1.22 var(--serif);max-width:22ch}.mani w{transition:opacity .5s}.js .mani w{opacity:.14}.js .mani w.lit{opacity:1}
+/* reveal image */
+.zoom{height:220vh;position:relative}.zoom .pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.zoom .box{position:absolute;inset:0;clip-path:inset(var(--c,18%) var(--c,18%) round var(--r,28px))}.zoom .box img{transform:scale(var(--s,1.25))}
+.zoom .box:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,13,12,.8),rgba(5,13,12,.45) 60%,rgba(5,13,12,.3))}
+.zoom h2{position:relative;text-align:center;max-width:14ch;padding:0 20px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+/* horizontal treatments */
+.hz{position:relative}.hz .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;gap:40px;padding-top:80px}
+.hz .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.hz .top p{color:var(--mute);max-width:34ch}
+.list{display:flex;gap:26px;will-change:transform;width:max-content}
+.list article{position:relative;width:min(430px,78vw);height:min(540px,58vh);border-radius:26px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#173d37,#081513);flex:none;cursor:pointer}
+.list article img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.75) brightness(.8)}.list article:hover img{transform:scale(1.09);filter:saturate(1) brightness(.95)}
+.list article:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,11,10,.96) 8%,rgba(4,11,10,.25) 62%,transparent)}
+.list .in{position:absolute;z-index:2;left:30px;right:30px;bottom:28px}.list .num{position:absolute;z-index:2;top:22px;left:30px;font:italic 300 54px var(--serif);color:var(--gold)}
+.list h3{font-size:38px;line-height:1.05;margin-bottom:10px}.list p{font-size:14px;color:#c2d0cc}
+.go{position:absolute;z-index:3;top:24px;right:24px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(5,13,12,.4);backdrop-filter:blur(8px);color:var(--pearl);font-size:20px;cursor:pointer;transition:background .3s,transform .4s}.list article:hover .go{background:var(--gold);color:var(--night);transform:rotate(-45deg)}
+.art{position:absolute;inset:0;display:grid;place-items:center}.art svg{width:74%;margin-top:-16%;stroke:var(--gold);fill:none;stroke-width:.6;opacity:.8}
+/* visit */
+.visit{background:var(--pearl);color:var(--night);padding-top:160px;padding-bottom:160px;border-radius:44px 44px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,120px)}
+.visit .kicker{color:#8a6a2f}.visit h2 em{color:#8a6a2f}
+.shot{position:sticky;top:110px;height:calc(100vh - 150px);min-height:420px;border-radius:400px 400px 26px 26px;overflow:hidden;align-self:start}
+.st{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:54px 0;border-top:1px solid rgba(5,13,12,.14)}.st b{font:italic 300 64px/1 var(--serif);color:#8a6a2f}.st h3{font-size:38px;line-height:1.1;margin-bottom:8px}.st p{color:#4a5a56;font-weight:400}
+.faq{background:var(--pearl);color:var(--night);padding-bottom:160px}.faq .kicker{color:#8a6a2f}
+details{border-top:1px solid rgba(5,13,12,.16);padding:30px 0}details:last-child{border-bottom:1px solid rgba(5,13,12,.16)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:400 clamp(24px,3vw,38px)/1.25 var(--serif)}summary:after{content:"+";color:#8a6a2f}details[open] summary:after{content:"–"}details p{padding-top:14px;color:#4a5a56;font-weight:400;max-width:60ch}.faq .wrap2{max-width:980px;margin:50px auto 0}
+/* booking */
+.book{position:relative;display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(30px,6vw,100px);align-items:center;padding-top:150px;padding-bottom:150px;overflow:hidden}
+.book>.bg{position:absolute;inset:0;opacity:.5}.book>.bg img{object-position:70% 30%}.book:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,12,.96) 30%,rgba(5,13,12,.35))}
+.book>div{position:relative;z-index:1;min-width:0}
+.hours{margin-top:44px;max-width:430px}.hours div{display:flex;justify-content:space-between;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.wiz{background:rgba(10,24,22,.72);border:1px solid var(--line);border-radius:32px;padding:clamp(22px,3vw,40px);backdrop-filter:blur(24px);box-shadow:0 60px 100px -50px #000}
+.dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}.dots i{height:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--gold)}
+.wiz h3{font-size:36px;margin-bottom:22px}.pane{display:none}.pane.on{display:block;animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{border:1px solid var(--line);background:transparent;color:var(--pearl);border-radius:14px;padding:15px;font:500 13px/1.4 "Manrope",sans-serif;cursor:pointer;text-align:left;transition:border-color .25s,background .25s}.opt:hover{border-color:var(--gold)}.opt.sel{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:700}.opt:disabled{opacity:.22;cursor:not-allowed;text-decoration:line-through}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;scrollbar-width:thin;scrollbar-color:#2b4a45 transparent}.days .opt{flex:0 0 66px;text-align:center;font-size:18px}.days small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.slots{grid-template-columns:repeat(3,1fr)}.slots .opt{text-align:center}
+label{display:block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}input{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--pearl);padding:12px 0;font:400 18px "Manrope",sans-serif;outline:0}input:focus{border-color:var(--gold)}
+.sum{border:1px solid var(--line);border-radius:16px;padding:20px;font:400 22px/1.5 var(--serif);margin-bottom:18px}.err{color:#f2a08d;font-size:13px}.pane .btn{width:100%;margin-bottom:10px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px}.nav2 .btn{padding:15px 26px}
+footer{padding-top:110px;padding-bottom:90px;border-top:1px solid var(--line)}.big{font:italic 300 clamp(48px,11.4vw,190px)/1 var(--serif);text-align:center;background:linear-gradient(180deg,var(--pearl),rgba(13,45,71,.12));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;overflow-wrap:anywhere}
+.fg{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:60px;color:var(--mute);font-size:13px}.fg a{color:var(--gold);cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:28px;padding:42px;width:min(560px,92vw);margin:auto;background:var(--night2);color:var(--pearl)}dialog::backdrop{background:rgba(2,6,6,.8);backdrop-filter:blur(8px)}dialog h3{font-size:44px;line-height:1.05;margin-bottom:12px}dialog ol{margin:22px 0 30px 18px;color:var(--mute)}
+.dash{display:none;position:fixed;inset:0;z-index:60;background:var(--night);overflow:auto;padding:30px clamp(16px,5vw,70px)}.dash.on{display:block}.dash .head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:30px}.dash h2{font-size:52px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--night2);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}.kpi b{display:block;font:300 56px/1.2 var(--serif);letter-spacing:0;color:var(--pearl)}
+.tbl{border:1px solid var(--line);border-radius:20px;overflow:auto;background:var(--night2)}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:17px 20px;border-bottom:1px solid var(--line);font-size:14px}th{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.pill{border:1px solid rgba(211,176,119,.5);background:none;color:var(--gold);border-radius:30px;padding:7px 16px;cursor:pointer;font:600 12px "Manrope",sans-serif}.pill.ok{border-color:#3f8f6d;background:#12392b;color:#a8e8c9}
+.js .rv{opacity:0;transform:translateY(46px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.16,.8,.2,1)}.js .rv.seen{opacity:1;transform:none}
+@media(max-width:920px){nav a.link{display:none}header{padding-left:18px}header nav{gap:8px}header nav .btn{display:none}.brand{font-size:18px}
+#gl{width:100%;height:48%;top:30px}.halo{right:14%;top:12%;width:72vw;height:72vw}.hero .copy{padding-top:52svh}.kicker{letter-spacing:.24em}h1{font-size:clamp(46px,13.5vw,90px)}
+.meta{grid-template-columns:1fr 1fr}.mani{padding-top:100px;padding-bottom:100px}
+.hz .pin{position:static;height:auto;padding:90px 0}.hz{height:auto!important}.list{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 14px;transform:none!important}.list article{scroll-snap-align:center;height:440px}
+.visit{grid-template-columns:minmax(0,1fr);padding-top:90px;padding-bottom:60px}.shot{position:static;height:420px;min-height:0}.st{grid-template-columns:56px 1fr;padding:34px 0}.st b{font-size:46px}.faq{padding-bottom:90px}
+.book{grid-template-columns:minmax(0,1fr);padding-top:90px;padding-bottom:110px}.kpis{grid-template-columns:1fr 1fr}.demo{font-size:9px;left:8px;bottom:6px;padding:3px 10px;white-space:nowrap;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .mani w{opacity:1}}
+/* clinical light theme */
+:root{--night:#f7fcfd;--night2:#fff;--pearl:#0d2d47;--gold:#0a78a3;--mute:#56728a;--line:rgba(13,45,71,.14)}
+header{background:rgba(255,255,255,.72);box-shadow:0 14px 40px -26px rgba(13,45,71,.45)}header.on{background:rgba(255,255,255,.95)}
+.hero{background:radial-gradient(60% 70% at 72% 42%,#b9e6ee 0%,#e3f5f8 48%,#f7fcfd 100%)}
+.halo{border-color:rgba(10,120,163,.28)}.halo:before{border-color:rgba(10,120,163,.22)}.halo:after{box-shadow:0 0 22px 6px rgba(10,120,163,.35)}
+.sub p{color:#3f5f77}.marq span:nth-child(even){-webkit-text-stroke:1px rgba(13,45,71,.45)}
+.zoom .box:after{background:linear-gradient(0deg,rgba(6,34,54,.78),rgba(6,34,54,.42) 60%,rgba(6,34,54,.25))}.zoom h2{color:#fff}.zoom h2 em{color:#9fe8f2}
+.list article{color:#fff;background:linear-gradient(160deg,#1786ad,#0b3352);border-color:transparent;box-shadow:0 30px 50px -36px rgba(13,45,71,.6)}
+.list article img{filter:saturate(.95) brightness(.95)}.list article:after{background:linear-gradient(0deg,rgba(7,36,58,.95) 8%,rgba(7,36,58,.2) 62%,transparent)}
+.list p{color:#d8edf4}.list .num{color:#a8ecf5;text-shadow:0 2px 14px rgba(7,36,58,.6)}.art svg{stroke:#a8ecf5}.go{color:#fff;background:rgba(7,36,58,.45);border-color:rgba(255,255,255,.3)}.list article:hover .go{background:#fff;color:#0d2d47}
+.visit,.faq{background:#e6f5f8;color:var(--pearl)}.visit .kicker,.visit h2 em,.faq .kicker,.st b,summary:after{color:var(--gold)}
+.st,details,details:last-child{border-color:rgba(13,45,71,.15)}.st p,details p{color:#46647b}
+.book>.bg,.book:after{display:none}.book{background:linear-gradient(135deg,#f7fcfd 0%,#d6eff4 55%,#b7e1ea 100%)}
+.wiz{background:rgba(255,255,255,.93);box-shadow:0 50px 90px -50px rgba(13,45,71,.5)}.days{scrollbar-color:#a9d3de transparent}
+.err{color:#b3261e}.pill{border-color:rgba(10,120,163,.5)}.pill.ok{border-color:#3f8f6d;background:#e2f5ea;color:#17603f}
+dialog::backdrop{background:rgba(10,44,69,.55)}
+/* polish */
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#0a78a3,#35c6d6,#7fe0c8)}
+h1 em,h2 em{background:linear-gradient(100deg,#0a78a3,#1fb6c9 45%,#2f7fe0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.zoom h2 em{background:linear-gradient(100deg,#9fe8f2,#c9f7e6);-webkit-background-clip:text;background-clip:text}
+.btn{box-shadow:0 16px 30px -16px rgba(10,120,163,.75)}.btn:not(.line){background:linear-gradient(100deg,#0a6f9c,#14a3bd);border-color:transparent;color:#fff}header .btn{color:#fff}.btn:not(.line):before{background:#0d2d47}.btn.line{background:rgba(255,255,255,.75);box-shadow:none}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.hero:before{width:38vw;height:38vw;right:-6vw;top:-8vw;background:#8fd8ee}.hero:after{width:30vw;height:30vw;right:34vw;bottom:-10vw;background:#b9f0dc;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-5vw,4vw) scale(1.12)}}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;border-radius:20px;background:rgba(255,255,255,.68);border:1px solid #fff;backdrop-filter:blur(18px) saturate(160%);box-shadow:0 26px 50px -26px rgba(13,45,71,.5);animation:bob 6s ease-in-out infinite;line-height:1.35;white-space:nowrap}
+.chip i{font-style:normal;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,#0a78a3,#35c6d6)}.chip b{display:block;font-weight:700;font-size:14px}.chip small{color:var(--mute);font-size:12px;font-weight:500}
+.c1{right:36%;top:24%}.c2{right:5%;top:44%;animation-delay:-2s}.c3{right:31%;bottom:24%;animation-delay:-4s}@keyframes bob{50%{transform:translateY(-14px)}}
+.why{padding-top:40px;padding-bottom:150px}.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:50px}
+.tile{--x:50%;--y:0%;position:relative;overflow:hidden;grid-column:span 3;border-radius:30px;padding:36px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -48px rgba(13,45,71,.55);transition:transform .35s ease,box-shadow .35s}
+.tile:after{content:"";position:absolute;inset:0;background:radial-gradient(320px at var(--x) var(--y),rgba(53,198,214,.2),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}.tile:hover{box-shadow:0 44px 70px -44px rgba(13,45,71,.6)}.tile:hover:after{opacity:1}
+.tile h3{font-size:34px;line-height:1.1;margin-bottom:8px}.tile p{color:#46647b;font-weight:400;max-width:42ch}
+.tile.deep{background:linear-gradient(140deg,#0b4568,#0a7ea0 60%,#1cb0bd);color:#fff;border-color:transparent}.tile.deep p{color:#dcf2f7}.tile.mint{background:linear-gradient(140deg,#e2f8f2,#d9f0fb)}
+.demo-slots{display:flex;gap:10px;flex-wrap:wrap}.demo-slots span{padding:11px 18px;border-radius:40px;border:1px solid var(--line);font-size:13px;font-weight:600;background:#fff;animation:pick 6s infinite}.demo-slots span:nth-child(2){animation-delay:1.5s}.demo-slots span:nth-child(3){animation-delay:3s}.demo-slots span:nth-child(4){animation-delay:4.5s}
+@keyframes pick{0%,22%{background:#0a78a3;color:#fff;transform:translateY(-4px)}28%,100%{background:#fff;color:#0d2d47;transform:none}}
+.plan{display:grid;gap:12px}.plan div{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}.plan i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.2)}
+.say{display:grid;gap:10px;justify-items:start}.say span{padding:12px 20px;border-radius:22px 22px 22px 6px;background:#fff;font-weight:500;box-shadow:0 14px 26px -18px rgba(13,45,71,.5)}.say span+span{justify-self:end;border-radius:22px 22px 6px 22px;background:#0a78a3;color:#fff}
+.ring{display:flex;align-items:center;gap:24px}.ring svg{width:110px;flex:none;fill:none;stroke-width:9;transform:rotate(-90deg)}.ring circle:last-child{stroke:#0a78a3;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.8s ease .3s}.seen .ring circle:last-child{stroke-dashoffset:40}
+.visit,.faq{background:linear-gradient(180deg,#e3f4f8,#eef9fa)}
+@media(max-width:920px){.tile{grid-column:span 6;min-height:0;padding:28px}.why{padding-bottom:90px}.chip{padding:9px 13px 9px 9px;gap:9px;border-radius:15px}.chip i{width:32px;height:32px;border-radius:10px;font-size:15px}.chip b{font-size:12px}.chip small{font-size:10px}.c1{left:14px;right:auto;top:96px}.c2{right:12px;top:310px}.c3{display:none}}
+#gl{cursor:grab;touch-action:pan-y}#gl.grab{cursor:grabbing}
+/* extras */
+.open{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:8px 18px 8px 14px;border-radius:40px;background:rgba(255,255,255,.8);border:1px solid #fff;box-shadow:0 14px 30px -20px rgba(13,45,71,.55);font-size:13px;font-weight:600}.open i{width:10px;height:10px;border-radius:50%;background:#1faa6b;animation:ping 2s infinite}.open.shut i{background:#d98a2b;animation:none}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,170,107,.5)}100%{box-shadow:0 0 0 10px rgba(31,170,107,0)}}
+.sec{padding-top:120px;padding-bottom:120px}.note{color:var(--mute);font-size:12px;font-weight:500;margin-top:18px}
+.ba{--p:50%;position:relative;max-width:900px;margin:50px auto 0;aspect-ratio:3/2;border-radius:32px;overflow:hidden;box-shadow:0 50px 80px -50px rgba(13,45,71,.6)}.ba img,.ba canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba:after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff}.ba b{position:absolute;top:16px;padding:6px 14px;border-radius:30px;background:rgba(255,255,255,.9);font-size:11px;letter-spacing:.2em;text-transform:uppercase;z-index:2}.ba b.l{left:16px}.ba b.r{right:16px}
+.ba u{position:absolute;top:50%;left:var(--p);z-index:3;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 10px 24px rgba(13,45,71,.35);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;touch-action:pan-y}.ba:focus-within u{outline:3px solid #0a78a3}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}.doc{height:420px;perspective:1200px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.flip{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.doc:focus-visible .flip,.doc.on .flip{transform:rotateY(180deg)}@media(hover:hover){.doc:hover .flip{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -48px rgba(13,45,71,.6)}.face.back{transform:rotateY(180deg);background:linear-gradient(140deg,#0b4568,#0a7ea0 60%,#1cb0bd);color:#fff;border-color:transparent}
+.face svg{width:170px;border-radius:50%;background:linear-gradient(160deg,#d9f3f7,#bfe4f3)}.face strong{font:400 32px/1.1 var(--serif)}.face small{color:var(--mute);font-size:13px;font-weight:500}.face.back small{color:#cfeef4}
+.est{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:50px;align-items:start}.picks{display:grid;gap:12px}.picks button{display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;padding:20px 24px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--pearl);font:600 15px "Manrope",sans-serif;cursor:pointer;transition:border-color .25s,transform .25s}.picks button:hover{transform:translateX(6px)}.picks button span{color:var(--mute);font-weight:500;font-size:13px;white-space:nowrap}.picks button[aria-pressed=true]{border-color:#0a78a3;background:#e2f4f8;box-shadow:inset 4px 0 #0a78a3}
+.total{position:sticky;top:110px;border-radius:30px;padding:36px;color:#fff;background:linear-gradient(140deg,#0b4568,#0a7ea0 60%,#1cb0bd);box-shadow:0 40px 70px -40px rgba(13,45,71,.7)}.total output{display:block;font:300 clamp(34px,3.6vw,52px)/1.2 var(--serif);margin:10px 0 18px}.total .btn:not(.line){background:#fff;color:#0d2d47;width:100%}.total .btn:not(.line):before{background:#bdeef5}.total p{color:#dcf2f7;font-size:13px;margin-top:16px}
+.revs{overflow:hidden;margin-top:50px;padding-bottom:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}.revs>div{display:flex;width:max-content;animation:slide 45s linear infinite}.revs:hover>div{animation-play-state:paused}
+.rev{width:340px;margin-right:22px;border-radius:26px;padding:30px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 40px -34px rgba(13,45,71,.7)}.rev em{font-style:normal;color:#e8a317;letter-spacing:4px}.rev p{margin:12px 0 18px;font:400 22px/1.45 var(--serif)}.rev small{color:var(--mute);font-weight:600}
+@media(max-width:920px){.sec{padding-top:80px;padding-bottom:80px}.ba{aspect-ratio:4/3}.docs,.est{grid-template-columns:minmax(0,1fr)}.doc{height:380px}.total{position:static}.picks button{padding:16px 18px;font-size:14px}.rev{width:280px}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:26;transform:translateY(120px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}.fab.on{transform:none}
+.sec>.kicker~h2,.sec .pad h2{text-wrap:balance}
+@media(max-width:920px){.fab{right:10px;bottom:30px;padding:14px 22px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+
+<div class="bar" id="bar"></div>
+<header><div class="brand name">Sample Dental Clinic</div><nav>
+<a class="link" href="#treatments" data-np="उपचार">Treatments</a><a class="link" href="#visit" data-np="भ्रमण">Your visit</a><a class="link" href="#cost" data-np="खर्च">Fees</a><a class="link" href="#faq" data-np="प्रश्न">Questions</a>
+<button class="lang" id="lang" type="button">नेपाली</button><a class="btn" href="#book" data-np="बुक गर्नुहोस्">Reserve</a></nav></header>
+
+<section class="hero" id="hero">
+  <div class="halo"></div><canvas id="gl"></canvas>
+  <div class="chip c1"><i>✓</i><div><b data-np="अनलाइन बुकिङ">Online booking</b><small data-np="एक मिनेटभित्र">In under a minute</small></div></div>
+  <div class="chip c2"><i>♡</i><div><b data-np="आरामदायी उपचार">Gentle care</b><small data-np="डराउने बिरामीका लागि">Made for nervous patients</small></div></div>
+  <div class="chip c3"><i>◷</i><div><b data-np="आइत–शुक्र">Sunday – Friday</b><small data-np="बिहान ९ – साँझ ७">9 AM – 7 PM</small></div></div>
+  <div class="copy pad">
+    <div class="open" id="open"><i></i><span></span></div>
+    <div class="kicker" data-np="दन्त स्टुडियो · काठमाडौं">Dental studio · Kathmandu</div>
+    <h1 data-np="<span><i>शान्त</i></span><span><i><em>मुस्कान</em>को</i></span><span><i>कला।</i></span>"><span><i>The art of</i></span><span><i>a <em>quiet</em></i></span><span><i>confidence.</i></span></h1>
+    <div class="sub"><p data-np="हतार बिनाको, प्रस्ट रूपमा बुझाइएको दन्त उपचार, तपाईंको सहजताका लागि।">Unhurried dentistry, explained clearly and shaped around your comfort.</p>
+    <div class="row"><a class="btn" href="#book" data-np="भेट बुक गर्नुहोस् →">Reserve a visit →</a><a class="btn line" href="#treatments" data-np="उपचार हेर्नुहोस्">Discover treatments</a></div></div>
+  </div>
+  <div class="meta pad"><div><small>Hours</small><b>Sun–Fri, 9–7</b></div><div><small>Studio</small><b>Your clinic address</b></div><div><small>Telephone</small><b class="tel">Your phone number</b></div><div><small>Reviews</small><b>★ Your Google rating</b></div></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"><span>Preventive care<i>✦</i></span><span>Cosmetic dentistry<i>✦</i></span><span>Implants<i>✦</i></span><span>Aligners<i>✦</i></span><span>Root canal<i>✦</i></span></div></div>
+
+<section class="mani pad"><div class="kicker" data-np="हाम्रो सोच">Our philosophy</div>
+<p id="words" data-np="हामी पहिले सुन्छौं। त्यसपछि ध्यानले जाँच्छौं, हरेक विकल्प बुझाउँछौं, र तपाईं तयार भएपछि मात्र उपचार सुरु गर्छौं।">We listen first. Then we examine with care, explain every option, and begin only when you are ready.</p></section>
+
+<section class="zoom" id="zoom"><div class="pin"><div class="box" id="box"><img src="photos/hero.jpg" alt="Sample photo of a treatment room"></div><h2 data-np="आराम लाग्ने <em>ठाउँ</em>।">A room designed to let you <em>breathe</em>.</h2></div></section>
+
+<section class="hz" id="treatments"><div class="pin">
+  <div class="top pad"><div><div class="kicker" data-np="उपचार">Signature treatments</div><h2 data-np="तपाईंको <em>मुस्कान</em>का लागि।">Crafted for <em>your</em> smile.</h2></div><p data-np="विवरण हेर्न कार्ड थिच्नुहोस्।">Scroll to explore. Select any treatment to see how it works.</p></div>
+  <div class="list pad" id="list">
+    <article><img src="photos/exam.jpg" alt=""><span class="num">01</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Preventive care</h3><p>Check-ups, scaling and polishing that stop small problems from growing.</p></div></article>
+    <article><img src="photos/smile.jpg" alt="" style="object-position:68% 40%"><span class="num">02</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Cosmetic dentistry</h3><p>Whitening and smile refinements planned around your face.</p></div></article>
+    <article><div class="art"><svg viewBox="0 0 100 100"><path d="M50 12c-6 0-9 5-17 5S18 14 16 28c-2 13 6 18 9 30 3 13 4 30 11 30 7 0 5-28 14-28s7 28 14 28 8-17 11-30c3-12 11-17 9-30-2-14-11-11-17-11s-11-5-17-5z"/><circle cx="50" cy="48" r="44"/><circle cx="50" cy="48" r="37" stroke-dasharray="1 3"/></svg></div><span class="num">03</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Implants and crowns</h3><p>Replace missing teeth or protect damaged ones.</p></div></article>
+    <article><img src="photos/team.jpg" alt="" style="object-position:50% 45%"><span class="num">04</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Root canal and fillings</h3><p>Treat decay gently and keep your natural tooth.</p></div></article>
+    <article><div class="art"><svg viewBox="0 0 100 100"><path d="M8 30c8 46 76 46 84 0M18 33c8 30 56 30 64 0"/><path d="M20 45l-7 7M31 55l-4 10M44 60l-1 11M56 60l1 11M69 55l4 10M80 45l7 7"/><circle cx="50" cy="48" r="47" stroke-dasharray="1 3"/></svg></div><span class="num">05</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Braces and aligners</h3><p>Straighter teeth for teenagers and adults.</p></div></article>
+    <article><img src="photos/hero.jpg" alt="" style="object-position:30% 50%"><span class="num">06</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Children's dentistry</h3><p>Patient, friendly visits that help children feel safe.</p></div></article>
+  </div>
+</div></section>
+
+<section class="why pad"><div class="kicker" data-np="किन हामी">Why choose us</div><h2 data-np="तपाईंको <em>सहजता</em>का लागि।">Comfort, <em>built in</em>.</h2>
+<div class="bento">
+  <div class="tile rv"><div class="demo-slots" aria-hidden="true"><span>9:30 AM</span><span>11:30 AM</span><span>2:00 PM</span><span>4:30 PM</span></div><div><h3 data-np="आफ्नो समय रोज्नुहोस्">Pick your own time</h3><p data-np="फोनमा कुर्नु पर्दैन।">No waiting on the phone. Choose a day and time online.</p></div></div>
+  <div class="tile deep rv"><div class="plan" aria-hidden="true"><div><i>1</i>Examination</div><div><i>2</i>Options and cost</div><div><i>3</i>Your approval</div></div><div><h3 data-np="पहिले खर्च, अनि उपचार">Cost agreed first</h3><p data-np="काम सुरु हुनुअघि नै खर्च थाहा हुन्छ।">You see the plan and the price before any work begins.</p></div></div>
+  <div class="tile mint rv"><div class="say" aria-hidden="true"><span>Will it hurt?</span><span>We go at your pace.</span></div><div><h3 data-np="डर लाग्छ? भन्नुहोस्">Nervous? Tell us</h3><p data-np="जुनसुकै बेला रोक्न सकिन्छ।">We explain each step, and you can pause at any time.</p></div></div>
+  <div class="tile rv"><div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" stroke="#dcecf2"/><circle cx="50" cy="50" r="42"/></svg><b>Next check-up<br>in about 6 months</b></div><div><h3 data-np="उपचारपछि पनि साथ">Care that continues</h3><p data-np="हेरचाहको सल्लाह र अर्को भेटको सम्झना।">Aftercare advice and a suggested date for your next visit.</p></div></div>
+</div></section>
+
+<section class="sec pad" id="smile"><div class="kicker" data-np="फरक हेर्नुहोस्">See the difference</div><h2 data-np="तान्नुहोस्, <em>हेर्नुहोस्</em>।">Drag to <em>brighten</em>.</h2>
+<div class="ba" id="ba"><img class="before" src="photos/teeth.jpg" alt="Close-up photo of teeth, unchanged"><canvas class="after" aria-hidden="true"></canvas><b class="l">Before</b><b class="r">After</b><u>⇆</u><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+<p class="note" style="text-align:center">Digital simulation on a stock photo, not a treatment result. The clinic's own consented photos go here.</p></section>
+
+<section class="visit pad" id="visit">
+  <div class="shot"><img src="photos/team.jpg" alt="Sample photo of dentists with a patient"></div>
+  <div><div class="kicker" data-np="तपाईंको भ्रमण">Your visit</div><h2 data-np="पहिलो भेट, <em>ढुक्कसँग</em>।">Every step, <em>considered</em>.</h2>
+    <div style="margin-top:60px">
+    <div class="st rv"><b>01</b><div><h3 data-np="अनलाइन बुकिङ">Reserve online</h3><p data-np="उपचार, दिन र समय रोज्नुहोस्।">Choose your treatment, day and time in under a minute.</p></div></div>
+    <div class="st rv"><b>02</b><div><h3 data-np="कुराकानी">A real conversation</h3><p data-np="तपाईंको चिन्ता र अपेक्षा सुन्छौं।">Tell us what worries you and what you hope for.</p></div></div>
+    <div class="st rv"><b>03</b><div><h3 data-np="जाँच">A careful examination</h3><p data-np="जे देखिन्छ, तपाईंलाई देखाएर बुझाउँछौं।">We show you what we see and explain what it means.</p></div></div>
+    <div class="st rv"><b>04</b><div><h3 data-np="तपाईंको योजना">Your plan</h3><p data-np="विकल्प, भेट संख्या र खर्च पहिले नै।">Options, visits and cost agreed before any work begins.</p></div></div>
+    </div></div>
+</section>
+
+<section class="faq pad" id="faq"><div class="wrap2"><div class="kicker" data-np="थाहा पाउनुहोस्">Good to know</div><h2 data-np="प्रायः सोधिने <em>प्रश्न</em>।">Questions, <em>answered</em>.</h2>
+<div style="margin-top:50px">
+<details open><summary data-np="के जाँच गर्दा दुख्छ?">Does a check-up hurt?</summary><p data-np="सामान्य जाँच प्रायः दुख्दैन। डर लागे भन्नुहोस्।">A routine check-up is usually painless. Tell us if you feel nervous and we will take it slowly.</p></details>
+<details><summary data-np="कति समयमा आउनुपर्छ?">How often should I visit?</summary><p data-np="धेरै जसो करिब छ महिनामा आउँछन्।">Many people visit about every six months. Your dentist will advise what suits you.</p></details>
+<details><summary data-np="के ल्याउनुपर्छ?">What should I bring?</summary><p data-np="पुराना रिपोर्ट, एक्स-रे र औषधिको सूची।">Any old reports, X-rays and a list of medicines you take.</p></details>
+</div></div></section>
+
+<section class="sec pad" id="doctors"><div class="kicker" data-np="हाम्रो टोली">Our team</div><h2 data-np="तपाईंका <em>डाक्टर</em>।">Meet your <em>dentists</em>.</h2>
+<div class="docs" id="docs"></div><p class="note">Placeholders. Real names, photos and qualifications come from the clinic.</p></section>
+
+<section class="sec pad" id="cost" style="background:#eaf6f9"><div class="kicker" data-np="खर्च अनुमान">Cost estimator</div><h2 data-np="पहिले नै <em>अनुमान</em>।">Know the <em>range</em> first.</h2>
+<div class="est"><div class="picks" id="picks"></div><div class="total"><div data-np="अनुमानित खर्च">Estimated range</div><output id="sumcost" aria-live="polite">Select a treatment</output><button class="btn" type="button" id="costbook" data-np="भेट बुक गर्नुहोस् →">Reserve a visit →</button><p>Example prices for this demo only. The dentist confirms the real cost after an examination.</p></div></div></section>
+
+<section class="sec" id="reviews"><div class="pad"><div class="kicker" data-np="बिरामीको भनाइ">Patient words</div><h2 data-np="बिरामी के <em>भन्छन्</em>।">What patients <em>say</em>.</h2><p class="note">Sample cards. The clinic's real Google reviews go here.</p></div><div class="revs"><div id="revs"></div></div></section>
+
+<section class="book pad" id="book"><div class="bg"><img src="photos/smile.jpg" alt=""></div>
+  <div><div class="kicker" data-np="अपोइन्टमेन्ट">Reservations</div><h2 data-np="तपाईंको समय, <em>तपाईंको रोजाइ</em>।">Your time, <em>reserved</em>.</h2>
+    <div class="hours"><div><span>Sunday – Friday</span><b>9:00 AM – 7:00 PM</b></div><div><span>Saturday</span><b>10:00 AM – 2:00 PM</b></div></div></div>
+  <div><div class="wiz"><div class="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pane"><h3>Choose a treatment</h3><div class="opts" id="o-s"></div></div>
+    <div class="pane"><h3>Pick a day and time</h3><div class="days" id="o-d"></div><div class="opts slots" id="o-t"></div></div>
+    <div class="pane"><h3>Your details</h3><label>Your name<input id="n" autocomplete="name"></label><label>Phone number<input id="p" inputmode="tel" autocomplete="tel"></label><div class="err" id="err"></div></div>
+    <div class="pane"><h3>Request ready</h3><div class="sum" id="sum"></div><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp →</a><button class="btn line" type="button" id="again">Book another</button></div>
+    <div class="nav2" id="nav2"><button class="btn line" type="button" id="back">← Back</button><button class="btn" type="button" id="next">Continue →</button></div>
+  </div></div>
+</section>
+
+<footer class="pad"><div class="big name">Sample Dental</div>
+<div class="fg"><div>Your clinic address, Kathmandu</div><div class="tel">Your phone number</div><div>Sun–Fri 9–7 · Sat 10–2</div><a id="staff">Clinic dashboard (demo) →</a></div></footer>
+
+<a class="btn fab" id="fab" href="#book" data-np="बुक गर्नुहोस्">Reserve</a>
+<div class="demo">Demo preview · stock photos, example details · not an official website</div>
+
+<dialog id="info"><div class="kicker">Treatment</div><h3 id="it"></h3><p id="ip"></p><ol><li>Consultation and examination</li><li>Options, likely visits and cost explained</li><li>Treatment once you agree</li><li>Aftercare advice and follow-up</li></ol><div class="row"><button class="btn" type="button" id="ibook">Reserve this →</button><button class="btn line" type="button" id="iclose">Close</button></div></dialog>
+
+<div class="dash" id="dash"><div class="head"><div><div class="kicker">Staff view · demo</div><h2>Today at the studio</h2><p style="color:var(--mute)">Made-up patients. Requests made on this page appear here.</p></div><button class="btn" type="button" id="dclose">Back to website</button></div>
+<div class="kpis" id="kpis"></div><div class="tbl"><table><thead><tr><th>Patient</th><th>Phone</th><th>Treatment</th><th>Date</th><th>Time</th><th>Status (click)</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+
+<script>
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const clamp=v=>Math.max(0,Math.min(1,v));
+const wide=()=>innerWidth>920;
+
+/* personalise: index.html?name=Clinic+Name&phone=98XXXXXXXX */
+const u=new URLSearchParams(location.search),name=u.get('name'),phone=(u.get('phone')||'').replace(/\D/g,'');
+if(name){all('.name').forEach(e=>e.textContent=name);document.title=name+' (demo)';}
+if(phone)all('.tel').forEach(e=>e.textContent=phone);
+
+/* marquee loop */
+$('mq').innerHTML+=$('mq').innerHTML;
+
+/* word by word */
+function split(){const p=$('words');const t=p.textContent.trim().split(/\s+/);p.textContent='';t.forEach(w=>{p.append(el('w',null,w),' ');});}
+split();
+
+/* language */
+let np=false;
+$('lang').onclick=()=>{np=!np;all('[data-np]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=np?e.dataset.np:e.dataset.en;});split();scroll_();document.documentElement.lang=np?'ne':'en';$('lang').textContent=np?'English':'नेपाली';};
+
+/* scroll choreography */
+const list=$('list'),hz=$('treatments'),zoom=$('zoom'),box=$('box');
+let travel=0,progress=0;
+function size(){list.style.transform='';travel=wide()?Math.max(0,list.scrollWidth-innerWidth):0;hz.style.height=wide()?(innerHeight+travel)+'px':'auto';scroll_();}
+function scroll_(){
+  document.querySelector('header').classList.toggle('on',scrollY>30);
+  progress=clamp(scrollY/innerHeight);
+  const z=zoom.getBoundingClientRect(),zp=clamp(-z.top/(z.height-innerHeight)*1.35);
+  box.style.setProperty('--c',(18*(1-zp))+'%');box.style.setProperty('--r',(28*(1-zp))+'px');box.style.setProperty('--s',1.25-.25*zp);
+  if(wide()&&travel)list.style.transform=`translateX(${-clamp(-hz.getBoundingClientRect().top/travel)*travel}px)`;
+  const words=all('#words w'),r=$('words').getBoundingClientRect(),wp=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.3));
+  words.forEach((w,i)=>w.classList.toggle('lit',i<wp*words.length*1.1));
+}
+addEventListener('scroll',scroll_,{passive:true});addEventListener('resize',size);addEventListener('load',size);size();
+const io='IntersectionObserver'in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.1});
+all('.rv').forEach(e=>io?io.observe(e):e.classList.add('seen'));
+
+/* booking */
+const SV=all('#list article').map(a=>[a.querySelector('h3').textContent,a.querySelector('p').textContent]);
+const TIMES=['9:30 AM','10:30 AM','11:30 AM','1:00 PM','2:00 PM','3:30 PM','4:30 PM','5:30 PM','6:30 PM'];
+let step=0,pick={s:null,d:null,t:null};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function option(boxEl,key,val,label,sub,off){const b=el('button','opt'+(pick[key]===val?' sel':''),label);b.type='button';b.disabled=!!off;if(sub)b.prepend(el('small',null,sub));b.onclick=()=>{pick[key]=val;if(key==='d')pick.t=null;draw();};boxEl.append(b);}
+function draw(){
+  all('.pane').forEach((e,i)=>e.classList.toggle('on',i===step));all('.dots i').forEach((e,i)=>e.classList.toggle('on',i<=step));
+  const os=$('o-s'),od=$('o-d'),ot=$('o-t'),left=od.scrollLeft;os.textContent=od.textContent=ot.textContent='';
+  SV.forEach(s=>option(os,'s',s[0],s[0]));
+  for(let i=1;i<=12;i++){const d=new Date();d.setDate(d.getDate()+i);option(od,'d',iso(d),String(d.getDate()),d.toLocaleDateString('en',{weekday:'short'}));}
+  od.scrollLeft=left;
+  if(pick.d){const sat=new Date(pick.d+'T00:00').getDay()===6;(sat?TIMES.slice(1,5):TIMES).forEach((t,i)=>option(ot,'t',t,t,null,(i+Number(pick.d.slice(-2)))%4===0));}
+  $('back').style.visibility=step?'visible':'hidden';$('nav2').style.display=step===3?'none':'flex';
+  $('next').disabled=(step===0&&!pick.s)||(step===1&&!(pick.d&&pick.t));
+}
+const today=iso(new Date());
+const data=[{n:'Demo Patient A',p:'98XXXXXXXX',s:'Preventive care',d:today,t:'10:30 AM',ok:true},{n:'Demo Patient B',p:'98XXXXXXXX',s:'Braces and aligners',d:today,t:'2:00 PM',ok:false},{n:'Demo Patient C',p:'98XXXXXXXX',s:'Root canal and fillings',d:today,t:'4:30 PM',ok:false}];
+function dash(){
+  const rows=$('rows'),k=$('kpis');rows.textContent=k.textContent='';
+  [['Requests',data.length],['Confirmed',data.filter(r=>r.ok).length],['Waiting',data.filter(r=>!r.ok).length],['Today',data.filter(r=>r.d===today).length]].forEach(v=>{const c=el('div','kpi',v[0]);c.append(el('b',null,v[1]));k.append(c);});
+  data.forEach(r=>{const tr=el('tr');[r.n,r.p,r.s,r.d,r.t].forEach(v=>tr.append(el('td',null,v)));const td=el('td'),b=el('button','pill'+(r.ok?' ok':''),r.ok?'Confirmed':'Waiting');b.onclick=()=>{r.ok=!r.ok;dash();};td.append(b);tr.append(td);rows.append(tr);});
+}
+$('next').onclick=()=>{
+  if(step===2){const n=$('n').value.trim(),ph=$('p').value.trim();
+    if(!n||ph.replace(/\D/g,'').length<7){$('err').textContent='Please enter your name and a valid phone number.';return;}
+    $('err').textContent='';data.unshift({n,p:ph,s:pick.s,d:pick.d,t:pick.t,ok:false});$('sum').textContent=pick.s+' · '+pick.d+' at '+pick.t+' · '+n;
+    $('wa').href='https://wa.me/'+(/^9[78]\d{8}$/.test(phone)?'977'+phone:'')+'?text='+encodeURIComponent('Appointment request\nName: '+n+'\nPhone: '+ph+'\nService: '+pick.s+'\nDate: '+pick.d+'\nTime: '+pick.t);}
+  step++;draw();};
+$('back').onclick=()=>{step--;draw();};
+$('again').onclick=()=>{step=0;pick={s:null,d:null,t:null};$('n').value=$('p').value='';draw();};
+let cur=0;
+all('#list article').forEach((a,i)=>a.onclick=()=>{cur=i;$('it').textContent=SV[i][0];$('ip').textContent=SV[i][1];$('info').showModal();});
+$('iclose').onclick=()=>$('info').close();
+$('ibook').onclick=()=>{$('info').close();pick.s=SV[cur][0];step=1;draw();$('book').scrollIntoView();};
+$('staff').onclick=()=>{dash();$('dash').classList.add('on');document.body.style.overflow='hidden';};
+$('dclose').onclick=()=>{$('dash').classList.remove('on');document.body.style.overflow='';};
+draw();
+
+/* open now, in Nepal time (UTC+5:45) */
+function openNow(){const d=new Date(Date.now()+345*60000),day=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,[a,z]=day===6?[10,14]:[9,19],on=h>=a&&h<z;
+  const b=$('open');b.classList.toggle('shut',!on);
+  b.querySelector('span').textContent=np?(on?'अहिले खुला छ':'अहिले बन्द छ'):on?'Open now · until '+(z-12)+' PM':h<a?'Closed · opens today at '+a+' AM':'Closed · opens tomorrow at '+(day===5?10:9)+' AM';}
+/* floating reserve button, hidden on the first screen and over the booking form */
+function fab(){const r=$('book').getBoundingClientRect();const c=$('cost').getBoundingClientRect();$('fab').classList.toggle('on',scrollY>innerHeight*.8&&!(innerWidth<=920&&c.top<innerHeight&&c.bottom>0)&&!(r.top<innerHeight*.7&&r.bottom>200));}
+addEventListener('scroll',fab,{passive:true});fab();
+all('.sec>h2,.sec>.kicker,.sec .ba,.sec .docs,.sec .est').forEach(e=>{e.classList.add('rv');io?io.observe(e):e.classList.add('seen');});
+openNow();setInterval(openNow,60000);$('lang').addEventListener('click',openNow);
+
+/* before and after: the photo, and a copy with only the teeth lightened */
+const ba=$('ba');
+(()=>{const img=ba.querySelector('img'),cv=ba.querySelector('canvas');
+  const ramp=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
+  const paint=()=>{const g=cv.getContext('2d');cv.width=img.naturalWidth;cv.height=img.naturalHeight;g.drawImage(img,0,0);
+    let d;try{d=g.getImageData(0,0,cv.width,cv.height);}catch(e){return;}
+    const p=d.data;for(let i=0;i<p.length;i+=4){const r=p[i],gr=p[i+1],b=p[i+2],max=Math.max(r,gr,b);if(!max)continue;
+      /* teeth are lighter and far less red than gums and lips */
+      const w=ramp(80,125,max)*(1-ramp(.17,.3,(r-gr)/max));if(!w)continue;
+      const l=.3*r+.59*gr+.11*b,t=Math.min(255,l*1.16+24);
+      p[i]=r+(t-2-r)*w*.85;p[i+1]=gr+(t-gr)*w*.85;p[i+2]=b+(Math.min(255,t+4)-b)*w*.85;}
+    g.putImageData(d,0,0);};
+  img.complete&&img.naturalWidth?paint():img.addEventListener('load',paint);
+})();
+ba.querySelector('input').oninput=e=>ba.style.setProperty('--p',e.target.value+'%');
+
+/* doctors */
+const face=(hair,coat)=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 100q4-30 32-30t32 30z" fill="'+coat+'"/><circle cx="50" cy="44" r="21" fill="#e9bd9b"/><path d="M29 44q-3-27 21-27t21 27q-8-16-21-17t-21 17z" fill="'+hair+'"/></svg>';
+[['General dentistry','Check-ups, fillings and family care.','#2d1f1b','#fff'],['Orthodontics','Braces and clear aligners.','#171b24','#dff3f6'],['Implants and surgery','Implants, crowns and extractions.','#4a2f22','#fff']].forEach(d=>{
+  const b=el('button','doc');b.type='button';
+  b.innerHTML='<span class="flip"><span class="face">'+face(d[2],d[3])+'<strong>Dr. Your Name</strong><small>'+d[0]+'</small></span><span class="face back"><strong>'+d[0]+'</strong><span>'+d[1]+'</span><small>Qualifications and registration number go here</small></span></span>';
+  b.onclick=()=>b.classList.toggle('on');$('docs').append(b);});
+
+/* cost estimator, example figures */
+const PRICE=[[800,2000],[5000,15000],[25000,60000],[2000,9000],[40000,150000],[500,1500]],chosen=new Set(),rs=n=>n.toLocaleString('en-IN');
+function total(){const a=[...chosen].reduce((n,i)=>n+PRICE[i][0],0),z=[...chosen].reduce((n,i)=>n+PRICE[i][1],0);$('sumcost').textContent=chosen.size?'NPR '+rs(a)+' – '+rs(z):'Select a treatment';}
+SV.forEach((v,i)=>{const b=el('button',null,v[0]);b.type='button';b.setAttribute('aria-pressed','false');b.append(el('span',null,'NPR '+rs(PRICE[i][0])+' – '+rs(PRICE[i][1])));
+  b.onclick=()=>{chosen.has(i)?chosen.delete(i):chosen.add(i);b.setAttribute('aria-pressed',chosen.has(i));total();};$('picks').append(b);});
+$('costbook').onclick=()=>{if(chosen.size){pick.s=SV[[...chosen][0]][0];step=1;draw();}$('book').scrollIntoView();};
+
+/* review strip, placeholders */
+const card=t=>'<div class="rev"><em>★★★★★</em><p>'+t+'</p><small>Patient name · Google review</small></div>';
+$('revs').innerHTML=['A review about how gentle the visit felt goes here.','A review about clear prices goes here.','A review about easy online booking goes here.','A review about a child\'s first visit goes here.','A review about the clean, calm clinic goes here.'].map(card).join('').repeat(2);
+addEventListener('scroll',()=>{$('bar').style.transform='scaleX('+clamp(scrollY/(document.body.scrollHeight-innerHeight))+')';},{passive:true});
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)all('.tile,#list article').forEach(t=>{
+  t.onpointermove=e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty('--x',x*100+'%');t.style.setProperty('--y',y*100+'%');t.style.transform='perspective(900px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*5)+'deg) translateY(-6px)';};
+  t.onpointerleave=()=>t.style.transform='';
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* 3D pearl molar: a smooth distance field turned into a mesh */
+(()=>{
+if(!window.THREE)return;
+const cv=$('gl');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+const len=(x,y,z)=>Math.sqrt(x*x+y*y+z*z);
+const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
+const smax=(a,b,k)=>-smin(-a,-b,k);
+function root(x,y,z,s){const ax=s*.3,ay=.15,bx=s*.5,by=-1.15,dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));return len(x-ax-dx*t-s*.07*Math.sin(t*3.14),y-ay-dy*t,z*1.08)-(.36-.29*Math.pow(t,1.15));}
+function f(x,y,z){
+  const qx=Math.abs(x)-.34,qy=Math.abs(y-.48)-.14,qz=Math.abs(z)-.22;
+  let d=len(Math.max(qx,0),Math.max(qy,0),Math.max(qz,0))+Math.min(Math.max(qx,qy,qz),0)-.33;
+  for(const cx of[-.36,.36])for(const cz of[-.25,.25])d=smin(d,len(x-cx,y-.86,z-cz)-.2,.2);
+  d=smax(d,-(len(x,(y-1.3)*1.15,z)-.34),.22);
+  d=smin(d,smin(root(x,y,z,-1),root(x,y,z,1),.06),.26);
+  return d;
+}
+function mesh(h){
+  const mn=[-1.1,-1.45,-.85],nx=Math.ceil(2.2/h),ny=Math.ceil(2.75/h),nz=Math.ceil(1.7/h),X=nx+1,Y=ny+1,Z=nz+1;
+  const v=new Float32Array(X*Y*Z),id=(i,j,k)=>i+X*(j+Y*k);
+  for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++)v[id(i,j,k)]=f(mn[0]+i*h,mn[1]+j*h,mn[2]+k*h);
+  const pos=[],nor=[],idx=[],cell=new Int32Array(X*Y*Z).fill(-1),e=.002;
+  const C=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  const grad=(x,y,z)=>{const a=f(x+e,y,z)-f(x-e,y,z),b=f(x,y+e,z)-f(x,y-e,z),c=f(x,y,z+e)-f(x,y,z-e),l=len(a,b,c)||1;return[a/l,b/l,c/l];};
+  for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const s=C.map(c=>v[id(i+c[0],j+c[1],k+c[2])]);let n=0,px=0,py=0,pz=0;
+    for(const[a,b]of E)if((s[a]<0)!==(s[b]<0)){const t=s[a]/(s[a]-s[b]);px+=C[a][0]+(C[b][0]-C[a][0])*t;py+=C[a][1]+(C[b][1]-C[a][1])*t;pz+=C[a][2]+(C[b][2]-C[a][2])*t;n++;}
+    if(!n)continue;
+    let x=mn[0]+(i+px/n)*h,y=mn[1]+(j+py/n)*h,z=mn[2]+(k+pz/n)*h;let g=grad(x,y,z);const d=f(x,y,z);x-=g[0]*d;y-=g[1]*d;z-=g[2]*d;g=grad(x,y,z);
+    cell[id(i,j,k)]=pos.length/3;pos.push(x,y,z);nor.push(...g);
+  }
+  for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++){
+    const p=[i,j,k];
+    for(let a=0;a<3;a++){
+      const q=[i,j,k];q[a]++;if(q[a]>[nx,ny,nz][a])continue;
+      const s0=v[id(i,j,k)],s1=v[id(...q)];if((s0<0)===(s1<0))continue;
+      const b=(a+1)%3,c=(a+2)%3;if(!p[b]||!p[c])continue;
+      const at=(db,dc)=>{const r=[i,j,k];r[b]-=db;r[c]-=dc;return cell[id(...r)];};
+      const A=at(1,1),B=at(0,1),Cc=at(0,0),D=at(1,0);if(A<0||B<0||Cc<0||D<0)continue;
+      if(s0<0)idx.push(A,B,Cc,A,Cc,D);else idx.push(A,Cc,B,A,D,Cc);
+    }
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);return g;
+}
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.z=7;
+/* studio reflections */
+const env=new THREE.Scene();env.background=new THREE.Color(0x78adc1);
+const panel=(c,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
+panel(0xffffff,6,4,-5,4,4);panel(0xfff4e6,2,8,6,0,1);panel(0xa5ecf5,3,5,-6,-1,-3);panel(0xffffff,8,1.2,0,6,0);panel(0xbcd8e2,10,3,0,-6,2);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04).texture;
+const tooth=new THREE.Mesh(mesh(.034),new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x131f24,roughness:.17,metalness:.04,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.95}));
+const group=new THREE.Group();group.add(tooth);scene.add(group);
+const key=new THREE.DirectionalLight(0xfff2dc,.55);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x35b8d6,.8);rim.position.set(-5,1,-3);scene.add(rim);
+const warm=new THREE.DirectionalLight(0xffffff,.45);warm.position.set(5,-1,-2);scene.add(warm);
+/* gold dust */
+const n=420,pts=new Float32Array(n*3);for(let i=0;i<n;i++){const a=i*2.399,r=1.5+((i*37)%100)/80;pts[i*3]=Math.cos(a)*r;pts[i*3+1]=(((i*53)%100)/100-.5)*3.4;pts[i*3+2]=Math.sin(a)*r*.7;}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pts,3));
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0x2aa9c4,size:.024,transparent:true,opacity:.75}));scene.add(dust);
+/* turn only while pressed and dragged; SPEED is radians per pixel */
+const SPEED=.014;let dragY=0,dragX=0,grab=null,held=0,heldSince=0;
+cv.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();grab={x:e.clientX,y:e.clientY,id:e.pointerId};heldSince=performance.now();cv.setPointerCapture(e.pointerId);cv.classList.add('grab');});
+cv.addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;dragY+=(e.clientX-grab.x)*SPEED;dragX=Math.max(-1.3,Math.min(1.3,dragX+(e.clientY-grab.y)*SPEED));grab.x=e.clientX;grab.y=e.clientY;});
+const drop=()=>{if(!grab)return;held+=performance.now()-heldSince;grab=null;cv.classList.remove('grab');dragY=Math.atan2(Math.sin(dragY),Math.cos(dragY));/* shortest way home */};
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,drop));
+function fit(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?8.8:8.4;cam.updateProjectionMatrix();}
+addEventListener('resize',fit);fit();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=null;
+function frame(t){
+  if(t0===null)t0=t;const s=still?0:Math.max(0,(grab?heldSince:t)-t0-held)/1000;
+  if(!grab){dragY*=.9;dragX*=.9;}
+  if(scrollY<innerHeight*1.3){
+    group.rotation.y=-.55+Math.sin(s*.45)*.45+dragY+progress*2.4;group.rotation.x=.2+dragX-progress*.35;group.rotation.z=-.06;
+    group.position.y=Math.sin(s*.9)*.07+.12;dust.rotation.y=s*.05;
+    R.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
