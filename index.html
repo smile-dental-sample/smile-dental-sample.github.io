@@ -155,6 +155,11 @@ h1 em,h2 em{background:linear-gradient(100deg,#0a78a3,#1fb6c9 45%,#2f7fe0);-webk
 @media(max-width:920px){.fab{right:10px;bottom:30px;padding:14px 22px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>/* treatment cards: photo on top, fully visible; text on solid navy below */
+.list article{background:#0d2c48}.list article img{height:66%;object-fit:cover;filter:none}.list article:hover img{filter:none;transform:scale(1.05)}
+.list article:after{background:linear-gradient(0deg,#0d2c48 0,#0d2c48 34%,rgba(13,44,72,0) 50%)}
+.list article .art{position:absolute;left:0;right:0;top:8%;height:56%;display:flex;align-items:center;justify-content:center}.list article .art svg{width:58%;height:auto;max-height:82%}
+.list article .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.3)}.list article:hover .art img{transform:scale(1.38)}</style>
 </head><body>
 
 <div class="bar" id="bar"></div>
@@ -187,12 +192,12 @@ h1 em,h2 em{background:linear-gradient(100deg,#0a78a3,#1fb6c9 45%,#2f7fe0);-webk
 <section class="hz" id="treatments"><div class="pin">
   <div class="top pad"><div><div class="kicker" data-np="उपचार">Signature treatments</div><h2 data-np="तपाईंको <em>मुस्कान</em>का लागि।">Crafted for <em>your</em> smile.</h2></div><p data-np="विवरण हेर्न कार्ड थिच्नुहोस्।">Scroll to explore. Select any treatment to see how it works.</p></div>
   <div class="list pad" id="list">
-    <article><img src="photos/exam.jpg" alt=""><span class="num">01</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Preventive care</h3><p>Check-ups, scaling and polishing that stop small problems from growing.</p></div></article>
+    <article><div class="art"><svg viewBox="0 0 100 100"><path d="M50 12c-6 0-9 5-17 5S18 14 16 28c-2 13 6 18 9 30 3 13 4 30 11 30 7 0 5-28 14-28s7 28 14 28 8-17 11-30c3-12 11-17 9-30-2-14-11-11-17-11s-11-5-17-5z"/><circle cx="50" cy="48" r="44"/><circle cx="50" cy="48" r="37" stroke-dasharray="1 3"/></svg></div><span class="num">01</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Preventive care</h3><p>Check-ups, scaling and polishing that stop small problems from growing.</p></div></article>
     <article><img src="photos/smile.jpg" alt="" style="object-position:68% 40%"><span class="num">02</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Cosmetic dentistry</h3><p>Whitening and smile refinements planned around your face.</p></div></article>
-    <article><div class="art"><svg viewBox="0 0 100 100"><path d="M50 12c-6 0-9 5-17 5S18 14 16 28c-2 13 6 18 9 30 3 13 4 30 11 30 7 0 5-28 14-28s7 28 14 28 8-17 11-30c3-12 11-17 9-30-2-14-11-11-17-11s-11-5-17-5z"/><circle cx="50" cy="48" r="44"/><circle cx="50" cy="48" r="37" stroke-dasharray="1 3"/></svg></div><span class="num">03</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Implants and crowns</h3><p>Replace missing teeth or protect damaged ones.</p></div></article>
+    <article><img src="photos/implant.jpg" style="object-position:80% 50%" alt="Dental implant with crown beside a tooth model"><span class="num">03</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Implants and crowns</h3><p>Replace missing teeth or protect damaged ones.</p></div></article>
     <article><img src="photos/team.jpg" alt="" style="object-position:50% 45%"><span class="num">04</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Root canal and fillings</h3><p>Treat decay gently and keep your natural tooth.</p></div></article>
-    <article><div class="art"><svg viewBox="0 0 100 100"><path d="M8 30c8 46 76 46 84 0M18 33c8 30 56 30 64 0"/><path d="M20 45l-7 7M31 55l-4 10M44 60l-1 11M56 60l1 11M69 55l4 10M80 45l7 7"/><circle cx="50" cy="48" r="47" stroke-dasharray="1 3"/></svg></div><span class="num">05</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Braces and aligners</h3><p>Straighter teeth for teenagers and adults.</p></div></article>
-    <article><img src="photos/hero.jpg" alt="" style="object-position:30% 50%"><span class="num">06</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Children's dentistry</h3><p>Patient, friendly visits that help children feel safe.</p></div></article>
+    <article><img src="photos/braces.jpg" alt="Tooth models with a clear aligner and braces"><span class="num">05</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Braces and aligners</h3><p>Straighter teeth for teenagers and adults.</p></div></article>
+    <article><img src="photos/kids-clinic.jpg" style="object-position:50% 30%" alt="A smiling child in a dental chair with a dentist"><span class="num">06</span><button class="go" aria-label="Details">→</button><div class="in"><h3>Children's dentistry</h3><p>Patient, friendly visits that help children feel safe.</p></div></article>
   </div>
 </div></section>
 
@@ -391,21 +396,29 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 (()=>{
 if(!window.THREE)return;
 const cv=$('gl');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
 const len=(x,y,z)=>Math.sqrt(x*x+y*y+z*z);
 const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
 const smax=(a,b,k)=>-smin(-a,-b,k);
-function root(x,y,z,s){const ax=s*.3,ay=.15,bx=s*.5,by=-1.15,dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));return len(x-ax-dx*t-s*.07*Math.sin(t*3.14),y-ay-dy*t,z*1.08)-(.36-.29*Math.pow(t,1.15));}
+const ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+const gauss=(v,w)=>Math.exp(-v*v/(w*w));
+function root(x,y,z,s){const ax=s*.28,ay=.16,bx=s*.47+.07,by=s<0?-1.3:-1.2,dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));
+  const px=x-ax-dx*t-s*.11*Math.sin(t*3.14),py=y-ay-dy*t;
+  return len(px,py,z*(1.12+.22*t))-(.35-.29*Math.pow(t,1.2))+.022*gauss(px,.05)*ss(0,.3,t)*(1-ss(.75,1,t));}
+const fissure=(x,z)=>Math.max(gauss(x-.05*Math.sin(z*9),.042),gauss(z-.045*Math.sin(x*8),.042)*(1-ss(.34,.52,Math.abs(x))));
 function f(x,y,z){
-  const qx=Math.abs(x)-.34,qy=Math.abs(y-.48)-.14,qz=Math.abs(z)-.22;
+  const w=.83+.2*ss(.05,.62,y),cx0=x/w,cz0=z/(w*.99);
+  const qx=Math.abs(cx0)-.34,qy=Math.abs(y-.48)-.14,qz=Math.abs(cz0)-.22;
   let d=len(Math.max(qx,0),Math.max(qy,0),Math.max(qz,0))+Math.min(Math.max(qx,qy,qz),0)-.33;
-  for(const cx of[-.36,.36])for(const cz of[-.25,.25])d=smin(d,len(x-cx,y-.86,z-cz)-.2,.2);
-  d=smax(d,-(len(x,(y-1.3)*1.15,z)-.34),.22);
-  d=smin(d,smin(root(x,y,z,-1),root(x,y,z,1),.06),.26);
-  return d;
+  [[-.35,-.25,.88,.19],[.35,-.25,.87,.18],[-.36,.25,.92,.2],[.34,.25,.9,.19]].forEach(c=>{d=smin(d,len(x-c[0],y-c[2],z-c[1])-c[3],.13);});
+  d=smax(d,-(len(x*.95,(y-1.27)*1.2,z*1.15)-.33),.14);
+  d+=.04*fissure(x,z)*ss(.74,.9,y);
+  d+=.02*gauss(x-.02,.05)*ss(.25,.55,y)*ss(.34,.48,Math.abs(z));
+  d=smin(d,smin(root(x,y,z,-1),root(x,y,z,1),.05),.2);
+  return d+.0005*Math.sin(y*85+Math.sin(x*7)*1.5)*ss(.2,.45,y)*(1-ss(.8,.95,y));
 }
 function mesh(h){
-  const mn=[-1.1,-1.45,-.85],nx=Math.ceil(2.2/h),ny=Math.ceil(2.75/h),nz=Math.ceil(1.7/h),X=nx+1,Y=ny+1,Z=nz+1;
+  const mn=[-1.1,-1.6,-.85],nx=Math.ceil(2.2/h),ny=Math.ceil(2.9/h),nz=Math.ceil(1.7/h),X=nx+1,Y=ny+1,Z=nz+1;
   const v=new Float32Array(X*Y*Z),id=(i,j,k)=>i+X*(j+Y*k);
   for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++)v[id(i,j,k)]=f(mn[0]+i*h,mn[1]+j*h,mn[2]+k*h);
   const pos=[],nor=[],idx=[],cell=new Int32Array(X*Y*Z).fill(-1),e=.002;
@@ -429,18 +442,34 @@ function mesh(h){
       if(s0<0)idx.push(A,B,Cc,A,Cc,D);else idx.push(A,Cc,B,A,D,Cc);
     }
   }
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);return g;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
+  /* colour and finish per vertex: translucent cusp tips, ivory enamel, matte root below a wavy gum line */
+  const col=[],rt=[],C3=h=>new THREE.Color(h).convertSRGBToLinear(),tip=C3(0xdfe8ea),body=C3(0xf1ebdc),neck=C3(0xe6d6b4),r1=C3(0xd2b98d),r2=C3(0xb89a6c),stain=C3(0xa88f66),c=new THREE.Color();
+  for(let i=0;i<pos.length;i+=3){const x=pos[i],y=pos[i+1],z=pos[i+2],line=.14+.055*Math.cos(x*5.2)+.03*Math.cos(z*6),m=1-ss(line-.035,line+.035,y);
+    c.copy(neck).lerp(body,ss(line,line+.38,y)).lerp(tip,ss(.72,1.05,y));
+    c.lerp(stain,.55*fissure(x,z)*ss(.78,.92,y));
+    if(m>0){const k=r1.clone().lerp(r2,ss(0,-1.1,y));c.lerp(k,m);}
+    const n=1+.035*Math.sin(x*31+y*17)*Math.sin(z*27-y*23)+.02*Math.sin(y*61+x*9);
+    col.push(c.r*n,c.g*n,c.b*n);rt.push(m);}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('root',new THREE.Float32BufferAttribute(rt,1));return g;
 }
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.z=7;
 /* studio reflections */
-const env=new THREE.Scene();env.background=new THREE.Color(0x78adc1);
+const env=new THREE.Scene();env.background=new THREE.Color(0x5d7f90);
 const panel=(c,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
 panel(0xffffff,6,4,-5,4,4);panel(0xfff4e6,2,8,6,0,1);panel(0xa5ecf5,3,5,-6,-1,-3);panel(0xffffff,8,1.2,0,6,0);panel(0xbcd8e2,10,3,0,-6,2);
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04).texture;
-const tooth=new THREE.Mesh(mesh(.034),new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x131f24,roughness:.17,metalness:.04,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.95}));
+const enamel=new THREE.MeshPhysicalMaterial({vertexColors:true,emissive:0x0d0b07,roughness:.2,metalness:0,clearcoat:1,clearcoatRoughness:.07,reflectivity:.55,envMapIntensity:.8});
+enamel.onBeforeCompile=sh=>{
+  sh.vertexShader='attribute float root;varying float vRoot;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRoot=root;');
+  sh.fragmentShader='varying float vRoot;\n'+sh.fragmentShader
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.58,vRoot);')
+    .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.clearcoat*=1.-vRoot*.92;');
+};
+const tooth=new THREE.Mesh(mesh(.028),enamel);
 const group=new THREE.Group();group.add(tooth);scene.add(group);
-const key=new THREE.DirectionalLight(0xfff2dc,.55);key.position.set(3,4,5);scene.add(key);
-const rim=new THREE.DirectionalLight(0x35b8d6,.8);rim.position.set(-5,1,-3);scene.add(rim);
+const key=new THREE.DirectionalLight(0xfff0d8,.85);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x35b8d6,.55);rim.position.set(-5,1,-3);scene.add(rim);
 const warm=new THREE.DirectionalLight(0xffffff,.45);warm.position.set(5,-1,-2);scene.add(warm);
 /* gold dust */
 const n=420,pts=new Float32Array(n*3);for(let i=0;i<n;i++){const a=i*2.399,r=1.5+((i*37)%100)/80;pts[i*3]=Math.cos(a)*r;pts[i*3+1]=(((i*53)%100)/100-.5)*3.4;pts[i*3+2]=Math.sin(a)*r*.7;}
@@ -460,12 +489,16 @@ function frame(t){
   if(t0===null)t0=t;const s=still?0:Math.max(0,(grab?heldSince:t)-t0-held)/1000;
   if(!grab){dragY*=.9;dragX*=.9;}
   if(scrollY<innerHeight*1.3){
-    group.rotation.y=-.55+Math.sin(s*.45)*.45+dragY+progress*2.4;group.rotation.x=.2+dragX-progress*.35;group.rotation.z=-.06;
+    group.rotation.y=-.55+Math.sin(s*.45)*.45+dragY+progress*2.4;group.rotation.x=.36+dragX-progress*.35;group.rotation.z=-.06;
     group.position.y=Math.sin(s*.9)*.07+.12;dust.rotation.y=s*.05;
     R.render(scene,cam);
   }
   requestAnimationFrame(frame);
 }
+/* still picture of the 3D molar for the preventive care card */
+(()=>{const box=document.querySelector(".list article .art");if(!box)return;
+  group.rotation.set(.42,-.55,-.12);group.position.y=.05;dust.visible=false;R.render(scene,cam);
+  const img=new Image();img.alt="3D picture of a molar tooth";img.src=cv.toDataURL("image/png");box.replaceChildren(img);dust.visible=true;})();
 requestAnimationFrame(frame);
 })();
 </script>
